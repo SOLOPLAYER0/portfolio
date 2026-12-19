@@ -4,6 +4,9 @@ const PROJECTS=[
 {id:"vinxa",tags:["GenAI","NLP"],name:"VINXA: AI Meeting Intelligence",stat:"real time",
  text:"A voice-controlled assistant that listens to live meetings and turns them into action items, decisions, risks and proactive suggestions. Retrieval gives it memory of earlier context, and it writes the meeting report for you.",
  flow:["Wake word + live speech","Deepgram transcription","LLM reasoning + RAG memory","Actions, decisions, risks","PostgreSQL + report"],stack:["Python","FastAPI","Groq","Deepgram","RAG","PostgreSQL","Supabase"],repo:GH+"/VinxaDevice"},
+{id:"signal",tags:["Backend"],name:"Signal Clone: Real-Time Messaging",stat:"WebSockets",
+ text:"A real-time chat platform with one-to-one and group conversations, contacts, delivery and read receipts, typing indicators, reactions and online presence.",
+ flow:["Next.js client","REST + JWT auth","FastAPI routers","WebSocket events","SQLAlchemy + SQLite"],stack:["Next.js","TypeScript","FastAPI","SQLAlchemy","SQLite","WebSockets","JWT"],repo:GH+"/signal-clone"},
 {id:"search",tags:["Vision"],name:"Smart Object Search",stat:"under 30 ms",
  text:"Search live video by typing what you want or by giving an image. Detections are embedded, normalised and indexed, then ranked by cosine similarity. Works with webcam, USB and RTSP/IP cameras.",
  flow:["Camera stream","YOLOv8 detects objects","CLIP embeds each crop","SQLite index","Top-k cosine match"],stack:["PyTorch","YOLOv8","CLIP","OpenCV","CUDA","SQLite"],repo:GH+"/object-tracker"},
@@ -20,6 +23,7 @@ const PROJECTS=[
  text:"LSTM, BiLSTM and GRU models trained and benchmarked on IMDB reviews, compared side by side in a live app with confidence scores.",
  flow:["Movie review","LSTM, BiLSTM, GRU","Confidence scores","Streamlit app"],stack:["PyTorch","LSTM","GRU","Streamlit"],repo:GH+"/sentiment-analysis-imdb"}];
 const CASE={
+signal:["Chat has to feel instant, but the database still has to be the source of truth.","REST handles persistent data and WebSockets carry live events, with JWT protecting both and automatic reconnection on the client.","One-to-one and group chats with receipts, typing indicators, reactions and presence. Backend on Render, frontend on Vercel, documented with HLD, LLD, schema and API contracts."],
 vinxa:["Decisions and risks from a meeting get lost in the notes.","Live speech is transcribed, an LLM with retrieval over earlier context pulls out what matters, and a wake word starts voice control.","Action items, decisions, risks and suggestions as the meeting happens, stored in PostgreSQL and compiled into a report."],
 search:["Finding something in hours of video means watching it.","YOLOv8 finds the objects, CLIP puts crops and queries in one embedding space, and a top-k cosine search ranks the matches.","Under 30 ms retrieval across webcam, USB and RTSP/IP streams."],
 voice:["Voice assistants are either rigid command runners or free chat, and mixing the two breaks reliability.","An 11-branch router sends known actions to deterministic tools and everything else to an LLM grounded in personal notes.","9 desktop workflows controlled by voice, with grounded answers."],
@@ -71,7 +75,7 @@ if(list){for(const p of PROJECTS){const a=el("article","proj lit");a.id=p.id;a.d
    timers=L.map((x,i)=>setTimeout(()=>{L.forEach(y=>y.classList.remove("on"));x.classList.add("on")},i*550))};
   bt.append(run);if(p.repo){const r=el("a","btn alt","View code");r.href=p.repo;r.target="_blank";r.rel="noopener";bt.append(r)}
   ac.append(ch,bt);const cs=el("dl","case");["Problem","Approach","Result"].forEach((k,i)=>{const d=el("div");d.append(el("dt",null,k),el("dd",null,CASE[p.id][i]));cs.append(d)});a.append(hd,el("p",null,p.text),cs,fl,ac);list.append(a)}
- const f=$("#filters");["All","Vision","GenAI","NLP"].forEach((t,i)=>{const b=el("button","chip",t);b.setAttribute("aria-pressed",!i);
+ const f=$("#filters");["All","Backend","Vision","GenAI","NLP"].forEach((t,i)=>{const b=el("button","chip",t);b.setAttribute("aria-pressed",!i);
   b.onclick=()=>{[...f.children].forEach(x=>x.setAttribute("aria-pressed",x===b));[...list.children].forEach(a=>a.hidden=t!=="All"&&!a.dataset.tags.includes(t))};f.append(b)});
  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()}
 

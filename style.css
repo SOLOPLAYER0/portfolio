@@ -12,7 +12,6 @@ nav .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;pa
 nav ul{display:flex;flex-wrap:wrap;gap:24px;list-style:none;font-size:15px;color:var(--mute)}
 nav a:hover,nav [aria-current]{color:var(--accent)}
 .hero{padding-block:clamp(56px,11vw,128px) 72px}
-.hero img{width:96px;height:96px;border-radius:50%;object-fit:cover;margin-bottom:24px}
 h1{font-size:clamp(42px,9vw,92px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
 .role{font-size:clamp(20px,3vw,28px);line-height:1.4;max-width:30ch;margin-top:22px;color:var(--mute)}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
@@ -77,3 +76,11 @@ html{background:var(--bg)}body{background:transparent}
 /* home: one screen, name left, live demo right */
 .hero.one{min-height:calc(100svh - 62px);display:grid;align-content:center;padding-block:32px}
 .hero.one .btn{padding:13px 24px}
+
+/* landing: character as the main visual */
+.art{position:relative;margin:0;min-width:0}
+.art::before{content:"";position:absolute;inset:-8% -12% -8% -4%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 22%,transparent),transparent 74%)}
+.art img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--accent) 30%,transparent));animation:float 8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(-1deg)}}
+@media(min-width:960px){.art img{width:calc(100% + 120px);max-width:none;margin-right:-120px}}
+@media(prefers-reduced-motion:reduce){.art img{animation:none}}
